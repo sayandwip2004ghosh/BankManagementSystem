@@ -5,7 +5,6 @@ import com.sayandwip.dto.*;
 import com.sayandwip.entity.Role;
 import com.sayandwip.entity.User;
 import com.sayandwip.repository.UserRepository;
-import com.sayandwip.service.EmailService;
 import com.sayandwip.service.TransactionService;
 import com.sayandwip.service.UserService;
 import com.sayandwip.utils.AccountUtils;
@@ -25,7 +24,6 @@ import java.math.BigDecimal;
 public class UserServiceImpl implements UserService {
 
     @Autowired private UserRepository userRepository;
-    @Autowired private EmailService emailService;
     @Autowired private TransactionService transactionService;
     @Autowired private PasswordEncoder passwordEncoder;
     @Autowired private AuthenticationManager authenticationManager;
@@ -66,18 +64,6 @@ public class UserServiceImpl implements UserService {
 
         User savedUser = userRepository.save(newUser);
 
-        // Send welcome email — failure does NOT fail account creation
-        try {
-            emailService.sendEmailAlert(EmailDetails.builder()
-                    .recipient(savedUser.getEmail())
-                    .subject("Account Created — SmartBank")
-                    .messageBody("Welcome to SmartBank!\n\n" +
-                            "Name: " + savedUser.getFirstName() + " " + savedUser.getLastName() + "\n" +
-                            "Account Number: " + savedUser.getAccountNumber() + "\n\n" +
-                            "Keep your account number safe.")
-                    .build());
-        } catch (Exception ignored) { }
-
         return BankResponse.builder()
                 .responseCode(AccountUtils.ACCOUNT_CREATION_SUCCESS)
                 .responseMessage(AccountUtils.ACCOUNT_CREATION_MESSAGE)
@@ -103,17 +89,6 @@ public class UserServiceImpl implements UserService {
 
         User user = userRepository.findByEmail(loginDto.getEmail())
                 .orElseThrow(() -> new RuntimeException("User not found after authentication"));
-
-        try {
-            emailService.sendEmailAlert(EmailDetails.builder()
-                    .recipient(user.getEmail())
-                    .subject("Login Alert — SmartBank")
-                    .messageBody("New login detected on your account.\n" +
-                            "Name: " + user.getFirstName() + "\n" +
-                            "Account: " + user.getAccountNumber() + "\n\n" +
-                            "If this was not you, contact support immediately.")
-                    .build());
-        } catch (Exception ignored) { }
 
         return BankResponse.builder()
                 .responseCode("LOGIN_SUCCESS")

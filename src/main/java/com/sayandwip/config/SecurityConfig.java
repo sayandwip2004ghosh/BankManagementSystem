@@ -78,13 +78,7 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 // ── Static pages ──────────────────────────────────────────────
                 .requestMatchers(
-                    "/", "/index.html", "/index-modern.html",
-                    "/login.html", "/login-modern.html",
-                    "/create-account.html", "/create-admin.html",
-                    "/dashboard.html", "/admin-dashboard.html",
-                    "/balance-enquiry.html", "/credit-amount.html",
-                    "/debit-amount.html", "/transfer-amount.html",
-                    "/name-enquiry.html", "/transaction.html", "/chatbot.html"
+                    "/", "/index.html", "/dashboard.html"
                 ).permitAll()
 
                 // ── Static assets ─────────────────────────────────────────────
@@ -96,8 +90,7 @@ public class SecurityConfig {
                 // ── Public API endpoints ──────────────────────────────────────
                 .requestMatchers(
                     "/api/user",          // POST create account
-                    "/api/user/login",    // POST login
-                    "/chatbot/**"         // chatbot is open
+                    "/api/user/login"     // POST login
                 ).permitAll()
 
                 // ── Swagger (dev only) ────────────────────────────────────────

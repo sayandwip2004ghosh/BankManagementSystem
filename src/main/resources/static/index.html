@@ -244,11 +244,7 @@ async function doLogin() {
       showMsg("loginSuccess","✅ Login successful! Redirecting...");
  
       setTimeout(() => {
-        if (data.accountInfo?.role === "ROLE_ADMIN") {
-          window.location.href = "admin-dashboard.html";
-        } else {
-          window.location.href = "dashboard.html";
-        }
+        window.location.href = "dashboard.html";
       }, 1000);
     } else {
       showMsg("loginError","❌ " + (data.responseMessage || "Invalid credentials"));

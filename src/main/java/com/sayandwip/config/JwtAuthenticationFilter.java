@@ -64,7 +64,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         return path.equals("/api/user/login")
                 || path.equals("/api/user")
                 || path.startsWith("/swagger-ui")
-                || path.startsWith("/v3/api-docs")
-                || path.startsWith("/chatbot");
+                || path.startsWith("/v3/api-docs");
     }
 }
